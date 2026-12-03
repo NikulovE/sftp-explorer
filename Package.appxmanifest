@@ -23,7 +23,14 @@
 
   <Resources>
     <Resource Language="en-US" />
+    <Resource Language="es-ES" />
+    <Resource Language="es-MX" />
+    <Resource Language="id-ID" />
+    <Resource Language="pt-BR" />
+    <Resource Language="pt-PT" />
     <Resource Language="ru-RU" />
+    <Resource Language="zh-CN" />
+    <Resource Language="zh-TW" />
   </Resources>
 
   <Applications>

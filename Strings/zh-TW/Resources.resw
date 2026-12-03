@@ -303,10 +303,22 @@
     <value>儲存</value>
   </data>
   <data name="EditPasswordLabel" xml:space="preserve">
-    <value>密碼（留空以保持最新）</value>
+    <value>密碼（留空以保留目前的密碼）</value>
   </data>
   <data name="EditPasswordPlaceholder" xml:space="preserve">
     <value>輸入新密碼或留空</value>
+  </data>
+  <data name="ShowSavedPasswordButton.Content" xml:space="preserve">
+    <value>顯示已儲存的密碼</value>
+  </data>
+  <data name="SavedPasswordCredentialLabel.Text" xml:space="preserve">
+    <value>Windows 認證管理員中的項目名稱</value>
+  </data>
+  <data name="SavedPasswordMissing" xml:space="preserve">
+    <value>此連線沒有已儲存的密碼。</value>
+  </data>
+  <data name="SavedPasswordReadError" xml:space="preserve">
+    <value>無法讀取已儲存的密碼。</value>
   </data>
   <data name="HostnameBox.Header" xml:space="preserve">
     <value>主機名稱或IP</value>
@@ -437,6 +449,18 @@
   </data>
   <data name="ReadyStatus.Text" xml:space="preserve">
     <value>準備好了</value>
+  </data>
+  <data name="SftpConnected" xml:space="preserve">
+    <value>SFTP 已連線</value>
+  </data>
+  <data name="SftpDisconnected" xml:space="preserve">
+    <value>SFTP 已中斷連線</value>
+  </data>
+  <data name="SftpReconnecting" xml:space="preserve">
+    <value>正在重新連線至 SFTP…</value>
+  </data>
+  <data name="SftpReconnectFailed" xml:space="preserve">
+    <value>無法重新連線至 SFTP：{0}</value>
   </data>
   <data name="Ready" xml:space="preserve">
     <value>準備好了</value>

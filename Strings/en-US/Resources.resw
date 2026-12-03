@@ -307,6 +307,18 @@
   <data name="EditPasswordPlaceholder" xml:space="preserve">
     <value>Enter a new password or leave empty</value>
   </data>
+  <data name="ShowSavedPasswordButton.Content" xml:space="preserve">
+    <value>Show saved password</value>
+  </data>
+  <data name="SavedPasswordCredentialLabel.Text" xml:space="preserve">
+    <value>Entry name in Windows Credential Manager</value>
+  </data>
+  <data name="SavedPasswordMissing" xml:space="preserve">
+    <value>There is no saved password for this connection.</value>
+  </data>
+  <data name="SavedPasswordReadError" xml:space="preserve">
+    <value>Could not read the saved password.</value>
+  </data>
   <data name="HostnameBox.Header" xml:space="preserve">
     <value>Hostname or IP</value>
   </data>

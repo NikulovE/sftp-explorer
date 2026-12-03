@@ -64,6 +64,7 @@ public sealed partial class SftpConnectionDialog : ContentDialog
 
     private readonly List<ConnectionGroupSettings> _groups;
     private readonly SshClientFactory _sshClientFactory;
+    private readonly Func<string?>? _loadSavedPassword;
     private readonly CancellationTokenSource _dialogLifetimeCts = new();
     private CancellationTokenSource? _connectionTestCts;
     private bool _isConnecting;
@@ -128,7 +129,8 @@ public sealed partial class SftpConnectionDialog : ContentDialog
     public SftpConnectionDialog(
         IEnumerable<ConnectionGroupSettings> groups,
         SavedConnection? connection = null,
-        SshClientFactory? sshClientFactory = null)
+        SshClientFactory? sshClientFactory = null,
+        Func<string?>? loadSavedPassword = null)
     {
         InitializeComponent();
         _sshClientFactory = sshClientFactory ?? new SshClientFactory();
@@ -158,6 +160,12 @@ public sealed partial class SftpConnectionDialog : ContentDialog
             PrivateKeyPassphraseBox.Header = LocalizationHelper.GetString("EditPassphraseLabel");
             PrivateKeyPassphraseBox.PlaceholderText = LocalizationHelper.GetString("EditPassphrasePlaceholder");
             SaveCredentialsPanel.Visibility = Visibility.Collapsed;
+            if (connection.AuthenticationMode == SftpAuthenticationMode.Password && loadSavedPassword != null)
+            {
+                _loadSavedPassword = loadSavedPassword;
+                SavedPasswordCredentialName.Text = WindowsCredentialStore.GetTargetName(connection.Id);
+                SavedPasswordPanel.Visibility = Visibility.Visible;
+            }
             UpdateAuthenticationModeUi();
             ApplyExistingGroupAppearance();
         }
@@ -381,6 +389,27 @@ public sealed partial class SftpConnectionDialog : ContentDialog
         var key = AuthenticationMode == SftpAuthenticationMode.PrivateKey;
         PasswordAuthenticationPanel.Visibility = key ? Visibility.Collapsed : Visibility.Visible;
         PrivateKeyAuthenticationPanel.Visibility = key ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void SavedPasswordFlyout_Opening(object sender, object e)
+    {
+        try
+        {
+            var password = _loadSavedPassword?.Invoke();
+            SavedPasswordText.Text = string.IsNullOrEmpty(password)
+                ? LocalizationHelper.GetString("SavedPasswordMissing")
+                : password;
+        }
+        catch (Exception ex)
+        {
+            Log.Warning("Failed to read the saved password for the connection editor.", ex);
+            SavedPasswordText.Text = LocalizationHelper.GetString("SavedPasswordReadError");
+        }
+    }
+
+    private void SavedPasswordFlyout_Closed(object sender, object e)
+    {
+        SavedPasswordText.Text = "";
     }
 
     private async void BrowsePrivateKeyButton_Click(object sender, RoutedEventArgs e)

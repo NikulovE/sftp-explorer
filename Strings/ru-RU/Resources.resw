@@ -313,6 +313,18 @@
   <data name="EditPasswordPlaceholder" xml:space="preserve">
     <value>Введите новый пароль или оставьте поле пустым</value>
   </data>
+  <data name="ShowSavedPasswordButton.Content" xml:space="preserve">
+    <value>Показать сохранённый пароль</value>
+  </data>
+  <data name="SavedPasswordCredentialLabel.Text" xml:space="preserve">
+    <value>Имя записи в Диспетчере учётных данных Windows</value>
+  </data>
+  <data name="SavedPasswordMissing" xml:space="preserve">
+    <value>Для этого подключения нет сохранённого пароля.</value>
+  </data>
+  <data name="SavedPasswordReadError" xml:space="preserve">
+    <value>Не удалось прочитать сохранённый пароль.</value>
+  </data>
   <data name="HostnameBox.Header" xml:space="preserve">
     <value>Хост или IP</value>
   </data>

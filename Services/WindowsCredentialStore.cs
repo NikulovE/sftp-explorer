@@ -116,7 +116,7 @@ internal sealed class WindowsCredentialStore : ICredentialStore
         }
     }
 
-    private static string GetTargetName(string connectionId) => TargetPrefix + connectionId;
+    internal static string GetTargetName(string connectionId) => TargetPrefix + connectionId;
 
     private static void ClearMemory(IntPtr buffer, int length)
     {

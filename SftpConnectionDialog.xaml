@@ -54,8 +54,32 @@
             <ComboBoxItem x:Name="PrivateKeyAuthenticationItem" x:Uid="PrivateKeyAuthenticationItem"/>
         </ComboBox>
 
-        <StackPanel x:Name="PasswordAuthenticationPanel">
+        <StackPanel x:Name="PasswordAuthenticationPanel" Spacing="8">
             <PasswordBox x:Name="PasswordBox" x:Uid="PasswordBox"/>
+            <StackPanel x:Name="SavedPasswordPanel" Visibility="Collapsed" Spacing="8">
+                <Button x:Uid="ShowSavedPasswordButton" HorizontalAlignment="Left">
+                    <Button.Flyout>
+                        <Flyout x:Name="SavedPasswordFlyout"
+                                Opening="SavedPasswordFlyout_Opening"
+                                Closed="SavedPasswordFlyout_Closed">
+                            <ScrollViewer MaxWidth="320" MaxHeight="200" VerticalScrollBarVisibility="Auto">
+                                <TextBlock x:Name="SavedPasswordText"
+                                           IsTextSelectionEnabled="True"
+                                           TextWrapping="Wrap"/>
+                            </ScrollViewer>
+                        </Flyout>
+                    </Button.Flyout>
+                </Button>
+                <StackPanel Spacing="2">
+                    <TextBlock x:Uid="SavedPasswordCredentialLabel"
+                               TextWrapping="Wrap"
+                               Style="{StaticResource CaptionTextBlockStyle}"/>
+                    <TextBlock x:Name="SavedPasswordCredentialName"
+                               IsTextSelectionEnabled="True"
+                               TextWrapping="Wrap"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                </StackPanel>
+            </StackPanel>
         </StackPanel>
 
         <StackPanel x:Name="PrivateKeyAuthenticationPanel" Spacing="8" Visibility="Collapsed">

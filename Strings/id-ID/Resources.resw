@@ -303,10 +303,22 @@
     <value>Simpan</value>
   </data>
   <data name="EditPasswordLabel" xml:space="preserve">
-    <value>Kata sandi (biarkan kosong agar tetap terkini)</value>
+    <value>Kata sandi (biarkan kosong untuk memakai kata sandi lama)</value>
   </data>
   <data name="EditPasswordPlaceholder" xml:space="preserve">
     <value>Masukkan kata sandi baru atau biarkan kosong</value>
+  </data>
+  <data name="ShowSavedPasswordButton.Content" xml:space="preserve">
+    <value>Tampilkan kata sandi tersimpan</value>
+  </data>
+  <data name="SavedPasswordCredentialLabel.Text" xml:space="preserve">
+    <value>Nama entri di Manajer Kredensial Windows</value>
+  </data>
+  <data name="SavedPasswordMissing" xml:space="preserve">
+    <value>Tidak ada kata sandi yang tersimpan untuk koneksi ini.</value>
+  </data>
+  <data name="SavedPasswordReadError" xml:space="preserve">
+    <value>Kata sandi yang tersimpan tidak dapat dibaca.</value>
   </data>
   <data name="HostnameBox.Header" xml:space="preserve">
     <value>Nama host atau IP</value>
@@ -351,7 +363,7 @@
     <value>Cara kerja penyimpanan kata sandi</value>
   </data>
   <data name="CredentialStorageInfoText.Text" xml:space="preserve">
-    <value>Kata sandi dan frasa sandi kunci yang disimpan disimpan sebagai kredensial umum SFTP Explorer di Windows Credential Manager. Windows mengenkripsinya dan membuatnya hanya tersedia untuk pengguna Anda saat ini. File kunci pribadi tetap berada di jalur yang dipilih. Anda dapat melihat atau menghapus kredensial di Panel Kontrol &gt; Manajer Kredensial &gt; Kredensial Windows.</value>
+    <value>Kata sandi dan frasa sandi yang Anda simpan menjadi kredensial generik SFTP Explorer di Manajer Kredensial Windows. Windows mengenkripsi kredensial ini dan hanya menyediakannya bagi pengguna saat ini. File kunci privat tetap berada di jalur yang dipilih. Anda dapat melihat atau menghapus kredensial di Panel Kontrol &gt; Manajer Kredensial &gt; Kredensial Windows.</value>
   </data>
 
   <!-- Connections Panel -->
@@ -437,6 +449,18 @@
   </data>
   <data name="ReadyStatus.Text" xml:space="preserve">
     <value>Siap</value>
+  </data>
+  <data name="SftpConnected" xml:space="preserve">
+    <value>SFTP terhubung</value>
+  </data>
+  <data name="SftpDisconnected" xml:space="preserve">
+    <value>SFTP terputus</value>
+  </data>
+  <data name="SftpReconnecting" xml:space="preserve">
+    <value>Menyambungkan kembali ke SFTP...</value>
+  </data>
+  <data name="SftpReconnectFailed" xml:space="preserve">
+    <value>Gagal menyambungkan kembali ke SFTP: {0}</value>
   </data>
   <data name="Ready" xml:space="preserve">
     <value>Siap</value>

@@ -303,10 +303,22 @@
     <value>Guardar</value>
   </data>
   <data name="EditPasswordLabel" xml:space="preserve">
-    <value>Contraseña (déjela vacía para mantenerla actualizada)</value>
+    <value>Contraseña (déjela vacía para conservar la actual)</value>
   </data>
   <data name="EditPasswordPlaceholder" xml:space="preserve">
     <value>Ingrese una nueva contraseña o déjela vacía</value>
+  </data>
+  <data name="ShowSavedPasswordButton.Content" xml:space="preserve">
+    <value>Mostrar contraseña guardada</value>
+  </data>
+  <data name="SavedPasswordCredentialLabel.Text" xml:space="preserve">
+    <value>Nombre de la entrada en el Administrador de credenciales de Windows</value>
+  </data>
+  <data name="SavedPasswordMissing" xml:space="preserve">
+    <value>No hay ninguna contraseña guardada para esta conexión.</value>
+  </data>
+  <data name="SavedPasswordReadError" xml:space="preserve">
+    <value>No se pudo leer la contraseña guardada.</value>
   </data>
   <data name="HostnameBox.Header" xml:space="preserve">
     <value>Nombre de host o IP</value>
@@ -437,6 +449,18 @@
   </data>
   <data name="ReadyStatus.Text" xml:space="preserve">
     <value>Listo</value>
+  </data>
+  <data name="SftpConnected" xml:space="preserve">
+    <value>Conexión SFTP establecida</value>
+  </data>
+  <data name="SftpDisconnected" xml:space="preserve">
+    <value>Conexión SFTP cerrada</value>
+  </data>
+  <data name="SftpReconnecting" xml:space="preserve">
+    <value>Reconectando a SFTP...</value>
+  </data>
+  <data name="SftpReconnectFailed" xml:space="preserve">
+    <value>No se pudo restablecer la conexión SFTP: {0}</value>
   </data>
   <data name="Ready" xml:space="preserve">
     <value>Listo</value>

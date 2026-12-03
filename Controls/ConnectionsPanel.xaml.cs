@@ -335,7 +335,8 @@ public sealed partial class ConnectionsPanel : UserControl
         var dialog = new SftpConnectionDialog(
             connectionManager.LoadGroups(),
             connection,
-            _sshClientFactory)
+            _sshClientFactory,
+            loadSavedPassword: () => connectionManager.GetPassword(connection.Id))
         {
             XamlRoot = this.XamlRoot
         };
