@@ -1386,17 +1386,16 @@ public sealed partial class SftpTabContent : UserControl
 
     private async Task OpenTerminalAsync(bool maximize = false)
     {
-        ShowTerminalPanel();
-        // Let the newly visible panel complete one layout pass before applying
-        // the native theme/viewport. Applying it while Collapsed leaves the
-        // text buffer populated but the HWND surface visually black.
-        await Task.Delay(50);
+        ShowTerminalPanel(maximize);
+        // Arrange the panel at its final size before initializing the viewport.
+        UpdateLayout();
         await EnsureTerminalRendererBoundAsync();
-        NativeTerminal.RefreshRenderer();
-        if (maximize)
+        if (_isDisposed || TerminalPanel.Visibility != Visibility.Visible)
         {
-            SetTerminalMaximized(true);
+            return;
         }
+
+        NativeTerminal.RefreshRenderer();
 
         if (_terminalClient?.IsConnected == true &&
             _terminalStream != null &&
@@ -1541,16 +1540,18 @@ public sealed partial class SftpTabContent : UserControl
         }
     }
 
-    private void ShowTerminalPanel()
+    private void ShowTerminalPanel(bool maximize)
     {
-        TerminalPanel.Visibility = Visibility.Visible;
+        if (TerminalPanel.Visibility != Visibility.Visible)
+        {
+            TerminalSplitter.Visibility = Visibility.Visible;
+            TerminalSplitterRow.Height = new GridLength(6);
+            TerminalRow.Height = new GridLength(_terminalPreviousHeight);
+            TerminalPanel.Visibility = Visibility.Visible;
+        }
+
+        SetTerminalMaximized(maximize);
         NativeTerminal.Visibility = Visibility.Visible;
-        TerminalSplitter.Visibility = Visibility.Visible;
-        FilesRow.Height = new GridLength(1, GridUnitType.Star);
-        TerminalSplitterRow.Height = new GridLength(6);
-        TerminalRow.Height = new GridLength(_terminalPreviousHeight);
-        _isTerminalMaximized = false;
-        TerminalMaximizeIcon.Glyph = "\uE740";
     }
 
     private void HideTerminalPanel()
