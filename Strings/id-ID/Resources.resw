@@ -1045,4 +1045,31 @@ Diterima: {4} SHA256:{5}</value>
   <data name="SavedConnectionsCount" xml:space="preserve">
     <value>Koneksi tersimpan: {0}</value>
   </data>
+  <data name="SftpConnectionHostnameOnly" xml:space="preserve">
+    <value>Masukkan nama host atau alamat IP server di kolom Host dan isi port SSH secara terpisah.</value>
+  </data>
+  <data name="SftpConnectionUnsupportedProtocol" xml:space="preserve">
+    <value>SFTP Explorer mendukung SFTP melalui SSH. FTP, FTPS, dan SCP tidak didukung. Gunakan server dengan SFTP aktif.</value>
+  </data>
+  <data name="SftpConnectionAuthenticationFailed" xml:space="preserve">
+    <value>Server {0} menolak autentikasi. Periksa nama pengguna dan kata sandi atau kunci SSH.</value>
+  </data>
+  <data name="SftpConnectionTimedOut" xml:space="preserve">
+    <value>Koneksi SFTP ke {0} melebihi batas waktu. Periksa jaringan dan pastikan SFTP tersedia di port SSH tersebut.</value>
+  </data>
+  <data name="SftpConnectionHostNotFound" xml:space="preserve">
+    <value>Alamat server {0} tidak dapat ditemukan. Periksa nama host dan sambungkan ke jaringan atau VPN server jika diperlukan.</value>
+  </data>
+  <data name="SftpConnectionClosed" xml:space="preserve">
+    <value>Koneksi ke {0} ditutup sebelum SFTP siap. Pastikan port menerima SSH dan SFTP aktif di server.</value>
+  </data>
+  <data name="SftpConnectionUnreachable" xml:space="preserve">
+    <value>Tidak dapat menjangkau server {0}. Periksa nama host, port SSH, dan koneksi jaringan atau VPN.</value>
+  </data>
+  <data name="SftpConnectionIncompatibleServer" xml:space="preserve">
+    <value>Tidak dapat membuat koneksi yang kompatibel ke {0}. Pastikan port menerima SSH dan server mendukung SFTP.</value>
+  </data>
+  <data name="SftpConnectionSubsystemUnavailable" xml:space="preserve">
+    <value>Server SSH {0} tidak memulai SFTP. Minta administrator mengaktifkan SFTP untuk akun Anda.</value>
+  </data>
 </root>

@@ -1,4 +1,6 @@
 using System.Diagnostics;
+using System.Net;
+using System.Net.Sockets;
 using Renci.SshNet;
 using Renci.SshNet.Common;
 using Renci.SshNet.Security;
@@ -96,11 +98,63 @@ public sealed class SshClientFactoryTests
 
         using var temp = new TemporaryDirectory();
         var factory = new SshClientFactory(new KnownHostStore(Path.Combine(temp.Path, "known-hosts.json")));
-        // Port 9 (discard) on loopback is closed: the handshake cannot start.
-        using var session = factory.CreatePasswordSession("127.0.0.1", 9, "user", "secret");
+        using var listener = new TcpListener(IPAddress.Loopback, 0);
+        listener.Start();
+        var port = ((IPEndPoint)listener.LocalEndpoint).Port;
+        listener.Stop();
+        using var session = factory.CreatePasswordSession("127.0.0.1", port, "user", "secret");
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(10));
 
-        await Assert.ThrowsAnyAsync<Exception>(async () =>
+        var error = await Assert.ThrowsAsync<SocketException>(async () =>
+            await factory.ConnectSftpAsync(session, static (_, _) => Task.FromResult(true), timeout.Token));
+        Assert.Equal("SftpConnectionUnreachable", SftpConnectionFailure.GetMessageKey(error));
+    }
+
+    [Theory]
+    [InlineData("  FTP://user:secret@example.test  ", "SftpConnectionUnsupportedProtocol")]
+    [InlineData("ftps://example.test", "SftpConnectionUnsupportedProtocol")]
+    [InlineData("scp://example.test", "SftpConnectionUnsupportedProtocol")]
+    [InlineData("sftp://example.test", "SftpConnectionHostnameOnly")]
+    public async Task ConnectSftpRejectsUrlsInTheHostnameField(string hostname, string expectedMessageKey)
+    {
+        if (!OperatingSystem.IsWindows())
+            return;
+
+        using var temp = new TemporaryDirectory();
+        var factory = new SshClientFactory(new KnownHostStore(Path.Combine(temp.Path, "known-hosts.json")));
+        using var session = factory.CreatePasswordSession(hostname, 22, "user", "secret");
+
+        var error = await Assert.ThrowsAsync<InvalidSftpHostnameException>(async () =>
             await factory.ConnectSftpAsync(session, static (_, _) => Task.FromResult(true)));
+        Assert.Equal(expectedMessageKey, SftpConnectionFailure.GetMessageKey(error));
+        Assert.DoesNotContain("secret", error.Message);
+        Assert.Null(SftpConnectionFailure.GetHostnameErrorKey("2001:db8::1"));
+    }
+
+    [Fact]
+    public async Task ServerClosingAfterAnFtpGreetingSuggestsCheckingSftpSupport()
+    {
+        if (!OperatingSystem.IsWindows())
+            return;
+
+        using var temp = new TemporaryDirectory();
+        var factory = new SshClientFactory(new KnownHostStore(Path.Combine(temp.Path, "known-hosts.json")));
+        using var listener = new TcpListener(IPAddress.Loopback, 0);
+        listener.Start();
+        var port = ((IPEndPoint)listener.LocalEndpoint).Port;
+        using var session = factory.CreatePasswordSession("127.0.0.1", port, "user", "secret");
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+
+        var connectTask = factory.ConnectSftpAsync(session, static (_, _) => Task.FromResult(true), timeout.Token);
+        using var serverConnection = await listener.AcceptTcpClientAsync(timeout.Token);
+        using var stream = serverConnection.GetStream();
+        using var reader = new StreamReader(stream);
+        Assert.StartsWith("SSH-", await reader.ReadLineAsync(timeout.Token));
+        await stream.WriteAsync("220 FTP server ready\r\n"u8.ToArray(), timeout.Token);
+        serverConnection.Client.Shutdown(SocketShutdown.Send);
+
+        var error = await Assert.ThrowsAsync<SshConnectionException>(() => connectTask);
+        Assert.Equal("SftpConnectionClosed", SftpConnectionFailure.GetMessageKey(error));
     }
 
     [Fact]

@@ -1,5 +1,6 @@
 using Renci.SshNet;
 using Renci.SshNet.Common;
+using Renci.SshNet.Messages.Transport;
 
 namespace SftpExplorerWinUI.Services;
 
@@ -67,6 +68,12 @@ public sealed class SshClientFactory
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(session);
+        var hostnameError = SftpConnectionFailure.GetHostnameErrorKey(session.Hostname);
+        if (hostnameError != null)
+        {
+            throw new InvalidSftpHostnameException(hostnameError);
+        }
+
         var client = new SftpClient(session.CreateConnectionInfo());
         ConfigureClient(client);
         var validation = AttachHostKeyValidation(
@@ -76,12 +83,22 @@ public sealed class SshClientFactory
             cancellationToken);
         try
         {
+            // Bound the SFTP subsystem negotiation, which also waits for a version
+            // reply after SSH authentication. Restore the normal transfer timeout.
+            var operationTimeout = client.OperationTimeout;
+            client.OperationTimeout = client.ConnectionInfo.Timeout;
             // Start SSH.NET from a worker even when the caller is the WinUI
             // thread. HostKeyReceived is synchronous; running it on the UI
             // thread while it awaits an inline confirmation would deadlock.
             await Task.Run(
                 async () => await client.ConnectAsync(cancellationToken).ConfigureAwait(false),
                 CancellationToken.None).ConfigureAwait(false);
+            if (!client.IsConnected)
+            {
+                throw new SshConnectionException("The SFTP connection closed during setup.", DisconnectReason.ConnectionLost);
+            }
+
+            client.OperationTimeout = operationTimeout;
             return client;
         }
         catch (Exception connectionError)

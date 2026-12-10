@@ -1034,4 +1034,31 @@
   <data name="SavedConnectionsCount" xml:space="preserve">
     <value>Saved connections: {0}</value>
   </data>
+  <data name="SftpConnectionHostnameOnly" xml:space="preserve">
+    <value>Fill in the Hostname or IP field and set the SSH port separately.</value>
+  </data>
+  <data name="SftpConnectionUnsupportedProtocol" xml:space="preserve">
+    <value>SFTP Explorer supports SFTP over SSH. FTP, FTPS, and SCP are not supported. Use a server with SFTP enabled.</value>
+  </data>
+  <data name="SftpConnectionAuthenticationFailed" xml:space="preserve">
+    <value>The server at {0} rejected authentication. Check the username and password or SSH key.</value>
+  </data>
+  <data name="SftpConnectionTimedOut" xml:space="preserve">
+    <value>The SFTP connection to {0} timed out. Check your network connection and make sure this is the SSH port of a server with SFTP enabled.</value>
+  </data>
+  <data name="SftpConnectionHostNotFound" xml:space="preserve">
+    <value>Could not resolve the server address {0}. Check the hostname and, if required, connect to the server’s network or VPN.</value>
+  </data>
+  <data name="SftpConnectionClosed" xml:space="preserve">
+    <value>The connection to {0} closed before SFTP was ready. Check that the port accepts SSH and the server has SFTP enabled.</value>
+  </data>
+  <data name="SftpConnectionUnreachable" xml:space="preserve">
+    <value>Could not reach the server at {0}. Check the hostname, SSH port, and network or VPN connection.</value>
+  </data>
+  <data name="SftpConnectionIncompatibleServer" xml:space="preserve">
+    <value>Could not negotiate a compatible connection with {0}. Check that the port accepts SSH and the server supports SFTP.</value>
+  </data>
+  <data name="SftpConnectionSubsystemUnavailable" xml:space="preserve">
+    <value>The SSH server at {0} did not start SFTP. Ask the server administrator to enable SFTP for your account.</value>
+  </data>
 </root>

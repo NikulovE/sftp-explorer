@@ -9,7 +9,7 @@
     SecondaryButtonClick="ContentDialog_SecondaryButtonClick"
     Closing="ContentDialog_Closing">
 
-    <Grid RowDefinitions="*,Auto">
+    <Grid RowDefinitions="*,Auto,Auto">
         <ScrollViewer x:Name="DialogScrollViewer"
                       Grid.Row="0"
                       VerticalScrollBarVisibility="Auto">
@@ -93,10 +93,6 @@
             <PasswordBox x:Name="PrivateKeyPassphraseBox" x:Uid="PrivateKeyPassphraseBox"/>
         </StackPanel>
 
-        <InfoBar x:Name="ConnectionTestInfoBar"
-                 IsOpen="False"
-                 IsClosable="False"/>
-
         <TextBox x:Name="NotesBox"
                  x:Uid="ConnectionNotesBox"
                  AcceptsReturn="True"
@@ -132,8 +128,14 @@
         </StackPanel>
         </ScrollViewer>
 
+        <InfoBar x:Name="ConnectionTestInfoBar"
+                 Grid.Row="1"
+                 Margin="0,12,0,0"
+                 IsOpen="False"
+                 IsClosable="False"/>
+
         <StackPanel x:Name="ConnectionProgressPanel"
-                    Grid.Row="1"
+                    Grid.Row="2"
                     Orientation="Horizontal"
                     Spacing="10"
                     Margin="0,12,0,0"

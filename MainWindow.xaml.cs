@@ -6,6 +6,8 @@ using Microsoft.UI.Xaml.Controls;
 using Windows.Graphics;
 using WinRT;
 using Renci.SshNet;
+using Renci.SshNet.Common;
+using Renci.SshNet.Messages.Transport;
 using System.Threading.Tasks;
 using System.Runtime.InteropServices;
 using SftpExplorerWinUI.Controls;
@@ -399,9 +401,8 @@ public sealed partial class MainWindow : Window
                 success,
                 success
                     ? null
-                    : connectionErrorForAttempt?.Message ??
-                      LocalizationHelper.GetString("ConnectionFailedMessage") ??
-                      "Failed to connect.",
+                    : LocalizationHelper.GetSftpConnectionErrorMessage(
+                        connectionErrorForAttempt, inputState.Hostname, inputState.Port),
                 connectionErrorForAttempt as HostKeyChangedException);
         };
 
@@ -517,10 +518,15 @@ public sealed partial class MainWindow : Window
             candidate = new ActiveConnection(client, session);
 
             attemptCts.Token.ThrowIfCancellationRequested();
-            if (generation != Volatile.Read(ref _connectionAttemptGeneration) ||
-                !client.IsConnected)
+            if (generation != Volatile.Read(ref _connectionAttemptGeneration))
             {
                 return false;
+            }
+
+            if (!client.IsConnected)
+            {
+                throw new SshConnectionException(
+                    "The SFTP connection closed during setup.", DisconnectReason.ConnectionLost);
             }
 
             RegisterConnection(candidate);
@@ -550,14 +556,7 @@ public sealed partial class MainWindow : Window
             }
             else
             {
-                var errorDialog = new ContentDialog
-                {
-                    Title = LocalizationHelper.GetString("ConnectionFailedTitle") ?? "Connection Failed",
-                    Content = $"{LocalizationHelper.GetString("ConnectionFailedMessage") ?? "Failed to connect to"} {hostname}:\n{ex.Message}",
-                    CloseButtonText = LocalizationHelper.GetString("OK") ?? "OK",
-                    XamlRoot = this.Content.XamlRoot
-                };
-                await ShowDialogAboveTerminalAsync(errorDialog);
+                await ShowConnectionErrorAsync(hostname, port, ex);
             }
 
             return false;
@@ -887,7 +886,7 @@ public sealed partial class MainWindow : Window
             }
             else
             {
-                await ShowConnectionErrorAsync(source.Session.Hostname, ex);
+                await ShowConnectionErrorAsync(source.Session.Hostname, source.Session.Port, ex);
             }
         }
         finally
@@ -1133,13 +1132,16 @@ public sealed partial class MainWindow : Window
         return $"{session.Username}@{session.EndpointKey}#{session.AuthenticationRevision}";
     }
 
-    private async Task ShowConnectionErrorAsync(string hostname, Exception exception)
+    private async Task ShowConnectionErrorAsync(string hostname, int port, Exception exception)
     {
         var errorDialog = new ContentDialog
         {
             Title = LocalizationHelper.GetString("ConnectionFailedTitle") ?? "Connection Failed",
-            Content = $"{LocalizationHelper.GetString("ConnectionFailedMessage") ?? "Failed to connect to"} " +
-                      $"{hostname}:\n{exception.Message}",
+            Content = new TextBlock
+            {
+                Text = LocalizationHelper.GetSftpConnectionErrorMessage(exception, hostname, port),
+                TextWrapping = TextWrapping.Wrap
+            },
             CloseButtonText = LocalizationHelper.GetString("OK") ?? "OK",
             XamlRoot = Content.XamlRoot
         };
@@ -2144,7 +2146,7 @@ public sealed partial class MainWindow : Window
             }
             else
             {
-                await ShowConnectionErrorAsync(sourceConnection.Session.Hostname, ex);
+                await ShowConnectionErrorAsync(sourceConnection.Session.Hostname, sourceConnection.Session.Port, ex);
             }
         }
         finally

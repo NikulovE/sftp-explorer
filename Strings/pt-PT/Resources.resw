@@ -1045,4 +1045,31 @@ Recebido: {4} SHA256:{5}</value>
   <data name="SavedConnectionsCount" xml:space="preserve">
     <value>Ligações guardadas: {0}</value>
   </data>
+  <data name="SftpConnectionHostnameOnly" xml:space="preserve">
+    <value>Introduza o nome ou o endereço IP do servidor no campo de anfitrião e indique a porta SSH em separado.</value>
+  </data>
+  <data name="SftpConnectionUnsupportedProtocol" xml:space="preserve">
+    <value>O SFTP Explorer suporta SFTP através de SSH. FTP, FTPS e SCP não são suportados. Utilize um servidor com SFTP ativo.</value>
+  </data>
+  <data name="SftpConnectionAuthenticationFailed" xml:space="preserve">
+    <value>O servidor {0} rejeitou a autenticação. Verifique o nome de utilizador e a palavra-passe ou a chave SSH.</value>
+  </data>
+  <data name="SftpConnectionTimedOut" xml:space="preserve">
+    <value>O tempo de espera da ligação SFTP a {0} foi excedido. Verifique a rede e confirme se o SFTP está disponível nessa porta SSH.</value>
+  </data>
+  <data name="SftpConnectionHostNotFound" xml:space="preserve">
+    <value>Não foi possível resolver o endereço do servidor {0}. Verifique o nome e, se necessário, ligue-se à rede ou à VPN do servidor.</value>
+  </data>
+  <data name="SftpConnectionClosed" xml:space="preserve">
+    <value>A ligação a {0} foi fechada antes de iniciar o SFTP. Confirme se a porta aceita SSH e se o SFTP está ativo.</value>
+  </data>
+  <data name="SftpConnectionUnreachable" xml:space="preserve">
+    <value>Não foi possível aceder ao servidor {0}. Verifique o nome do servidor, a porta SSH e a ligação à rede ou VPN.</value>
+  </data>
+  <data name="SftpConnectionIncompatibleServer" xml:space="preserve">
+    <value>Não foi possível estabelecer uma ligação compatível com {0}. Confirme se a porta aceita SSH e se o servidor suporta SFTP.</value>
+  </data>
+  <data name="SftpConnectionSubsystemUnavailable" xml:space="preserve">
+    <value>O servidor SSH {0} não iniciou o SFTP. Peça ao administrador para ativar o SFTP para a sua conta.</value>
+  </data>
 </root>

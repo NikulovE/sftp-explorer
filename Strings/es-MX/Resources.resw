@@ -1045,4 +1045,31 @@ Recibido: {4} SHA256:{5}</value>
   <data name="SavedConnectionsCount" xml:space="preserve">
     <value>Conexiones guardadas: {0}</value>
   </data>
+  <data name="SftpConnectionHostnameOnly" xml:space="preserve">
+    <value>Completa el campo «Nombre de host o IP» e indica el puerto SSH por separado.</value>
+  </data>
+  <data name="SftpConnectionUnsupportedProtocol" xml:space="preserve">
+    <value>SFTP Explorer admite SFTP a través de SSH. FTP, FTPS y SCP no son compatibles. Usa un servidor con SFTP habilitado.</value>
+  </data>
+  <data name="SftpConnectionAuthenticationFailed" xml:space="preserve">
+    <value>El servidor {0} rechazó la autenticación. Revisa el nombre de usuario y la contraseña o la llave SSH.</value>
+  </data>
+  <data name="SftpConnectionTimedOut" xml:space="preserve">
+    <value>Se agotó el tiempo de espera de la conexión SFTP con {0}. Revisa la red y asegúrate de que SFTP esté disponible en ese puerto SSH.</value>
+  </data>
+  <data name="SftpConnectionHostNotFound" xml:space="preserve">
+    <value>No se pudo resolver la dirección del servidor {0}. Revisa el nombre del servidor y conéctate a su red o VPN si es necesario.</value>
+  </data>
+  <data name="SftpConnectionClosed" xml:space="preserve">
+    <value>La conexión con {0} se cerró antes de iniciar SFTP. Revisa que el puerto acepte conexiones SSH y que SFTP esté habilitado.</value>
+  </data>
+  <data name="SftpConnectionUnreachable" xml:space="preserve">
+    <value>No se pudo acceder al servidor {0}. Revisa el nombre del servidor, el puerto SSH y la conexión de red o VPN.</value>
+  </data>
+  <data name="SftpConnectionIncompatibleServer" xml:space="preserve">
+    <value>No se pudo establecer una conexión compatible con {0}. Revisa que el puerto acepte SSH y que el servidor admita SFTP.</value>
+  </data>
+  <data name="SftpConnectionSubsystemUnavailable" xml:space="preserve">
+    <value>El servidor SSH {0} no inició SFTP. Pídele al administrador que habilite SFTP para tu cuenta.</value>
+  </data>
 </root>

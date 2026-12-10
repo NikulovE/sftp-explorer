@@ -118,6 +118,7 @@ public sealed partial class SftpConnectionDialog : ContentDialog
     {
         ConnectionTestInfoBar.Severity = InfoBarSeverity.Error;
         ConnectionTestInfoBar.Title = LocalizationHelper.GetString("ConnectionFailedTitle") ?? "Connection Failed";
+        ConnectionTestInfoBar.ActionButton = null;
         ConnectionTestInfoBar.Message = message;
         ConnectionTestInfoBar.IsOpen = true;
     }
@@ -191,6 +192,7 @@ public sealed partial class SftpConnectionDialog : ContentDialog
         }
 
         var inputState = CaptureInputState();
+        ConnectionTestInfoBar.IsOpen = false;
         SetConnectingState(true);
 
         try
@@ -218,7 +220,8 @@ public sealed partial class SftpConnectionDialog : ContentDialog
         }
         catch (Exception ex)
         {
-            ShowConnectionError(ex.Message);
+            ShowConnectionError(LocalizationHelper.GetSftpConnectionErrorMessage(
+                ex, inputState.Hostname, inputState.Port));
         }
         finally
         {
@@ -267,18 +270,16 @@ public sealed partial class SftpConnectionDialog : ContentDialog
         args.Cancel = true;
         if (!HasValidConnectionFields())
         {
-            ConnectionTestInfoBar.Severity = InfoBarSeverity.Warning;
-            ConnectionTestInfoBar.Title = LocalizationHelper.GetString("ConnectionTestMissingFields");
-            ConnectionTestInfoBar.Message = "";
-            ConnectionTestInfoBar.IsOpen = true;
             return;
         }
 
+        var inputState = CaptureInputState();
         IsPrimaryButtonEnabled = false;
         IsSecondaryButtonEnabled = false;
         ConnectionTestInfoBar.Severity = InfoBarSeverity.Informational;
         ConnectionTestInfoBar.Title = LocalizationHelper.GetString("TestingConnection");
-        ConnectionTestInfoBar.Message = $"{Username}@{Hostname}:{Port}";
+        ConnectionTestInfoBar.ActionButton = null;
+        ConnectionTestInfoBar.Message = $"{inputState.Username}@{inputState.Hostname}:{inputState.Port}";
         ConnectionTestInfoBar.IsOpen = true;
 
         var testCts = CancellationTokenSource.CreateLinkedTokenSource(
@@ -297,7 +298,8 @@ public sealed partial class SftpConnectionDialog : ContentDialog
         try
         {
             using var session = _sshClientFactory.CreateSession(
-                Hostname, Port, Username, AuthenticationMode, Secret, PrivateKeyPath);
+                inputState.Hostname, inputState.Port, inputState.Username,
+                inputState.AuthenticationMode, inputState.Secret, inputState.PrivateKeyPath);
             using var client = await _sshClientFactory.ConnectSftpAsync(
                 session,
                 ConfirmHostKeyAsync,
@@ -311,7 +313,7 @@ public sealed partial class SftpConnectionDialog : ContentDialog
 
             ConnectionTestInfoBar.Severity = InfoBarSeverity.Success;
             ConnectionTestInfoBar.Title = LocalizationHelper.GetString("ConnectionTestSucceeded");
-            ConnectionTestInfoBar.Message = $"{Username}@{Hostname}:{Port}";
+            ConnectionTestInfoBar.Message = $"{inputState.Username}@{inputState.Hostname}:{inputState.Port}";
         }
         catch (HostKeyChangedException changedHostKey)
         {
@@ -324,20 +326,16 @@ public sealed partial class SftpConnectionDialog : ContentDialog
         {
             if (!_isClosed)
             {
-                ConnectionTestInfoBar.Severity = InfoBarSeverity.Error;
-                ConnectionTestInfoBar.Title = LocalizationHelper.GetString("ConnectionTestFailed");
-                ConnectionTestInfoBar.Message =
-                    LocalizationHelper.GetString("ConnectionTestTimedOut") ??
-                    "The connection test was cancelled or timed out.";
+                ShowConnectionError(LocalizationHelper.GetSftpConnectionErrorMessage(
+                    new TimeoutException(), inputState.Hostname, inputState.Port));
             }
         }
         catch (Exception ex)
         {
             if (!_isClosed)
             {
-                ConnectionTestInfoBar.Severity = InfoBarSeverity.Error;
-                ConnectionTestInfoBar.Title = LocalizationHelper.GetString("ConnectionTestFailed");
-                ConnectionTestInfoBar.Message = ex.Message;
+                ShowConnectionError(LocalizationHelper.GetSftpConnectionErrorMessage(
+                    ex, inputState.Hostname, inputState.Port));
             }
         }
         finally
@@ -356,6 +354,13 @@ public sealed partial class SftpConnectionDialog : ContentDialog
 
     private bool HasValidConnectionFields()
     {
+        var hostnameError = SftpConnectionFailure.GetHostnameErrorKey(Hostname);
+        if (hostnameError != null)
+        {
+            ShowConnectionError(LocalizationHelper.GetString(hostnameError));
+            return false;
+        }
+
         var keyMissing = AuthenticationMode == SftpAuthenticationMode.PrivateKey &&
                          string.IsNullOrWhiteSpace(PrivateKeyPath);
         var keyNotFound = AuthenticationMode == SftpAuthenticationMode.PrivateKey &&
@@ -366,6 +371,7 @@ public sealed partial class SftpConnectionDialog : ContentDialog
         if (!valid)
         {
             ConnectionTestInfoBar.Severity = InfoBarSeverity.Warning;
+            ConnectionTestInfoBar.ActionButton = null;
             ConnectionTestInfoBar.Title = keyMissing
                 ? LocalizationHelper.GetString("PrivateKeyRequired") ?? "Select a private key file"
                 : keyNotFound

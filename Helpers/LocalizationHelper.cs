@@ -1,4 +1,5 @@
 using Windows.ApplicationModel.Resources;
+using SftpExplorerWinUI.Services;
 
 namespace SftpExplorerWinUI.Helpers
 {
@@ -26,6 +27,20 @@ namespace SftpExplorerWinUI.Helpers
                 // Не удалось найти локализованную строку - возвращаем ключ
                 return key;
             }
+        }
+
+        internal static string GetSftpConnectionErrorMessage(Exception? exception, string hostname, int port)
+        {
+            var key = SftpConnectionFailure.GetMessageKey(exception);
+            if (key != null)
+            {
+                var endpoint = hostname.Contains(':') && !hostname.StartsWith('[')
+                    ? $"[{hostname}]:{port}"
+                    : $"{hostname}:{port}";
+                return string.Format(GetString(key), endpoint);
+            }
+
+            return exception?.Message ?? GetString("ConnectionFailedTitle");
         }
     }
 }

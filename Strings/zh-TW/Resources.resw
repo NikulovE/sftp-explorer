@@ -1045,4 +1045,31 @@
   <data name="SavedConnectionsCount" xml:space="preserve">
     <value>已儲存的連線：{0}</value>
   </data>
+  <data name="SftpConnectionHostnameOnly" xml:space="preserve">
+    <value>請在主機欄位輸入伺服器的主機名稱或 IP 位址，並另外設定 SSH 連接埠。</value>
+  </data>
+  <data name="SftpConnectionUnsupportedProtocol" xml:space="preserve">
+    <value>SFTP Explorer 支援透過 SSH 使用 SFTP。FTP、FTPS 和 SCP 均不受支援。請使用已啟用 SFTP 的伺服器。</value>
+  </data>
+  <data name="SftpConnectionAuthenticationFailed" xml:space="preserve">
+    <value>伺服器 {0} 拒絕了驗證。請檢查使用者名稱和密碼或 SSH 金鑰。</value>
+  </data>
+  <data name="SftpConnectionTimedOut" xml:space="preserve">
+    <value>連線到 {0} 的 SFTP 要求逾時。請檢查網路，並確認該 SSH 連接埠提供 SFTP 服務。</value>
+  </data>
+  <data name="SftpConnectionHostNotFound" xml:space="preserve">
+    <value>無法解析伺服器位址 {0}。請檢查主機名稱，並在需要時連線至伺服器所在的網路或 VPN。</value>
+  </data>
+  <data name="SftpConnectionClosed" xml:space="preserve">
+    <value>與 {0} 的連線在 SFTP 就緒前已關閉。請確認該連接埠接受 SSH 連線，且伺服器已啟用 SFTP。</value>
+  </data>
+  <data name="SftpConnectionUnreachable" xml:space="preserve">
+    <value>無法連線到伺服器 {0}。請檢查主機名稱、SSH 連接埠及網路或 VPN 連線。</value>
+  </data>
+  <data name="SftpConnectionIncompatibleServer" xml:space="preserve">
+    <value>無法與 {0} 建立相容的連線。請確認該連接埠接受 SSH 連線，且伺服器支援 SFTP。</value>
+  </data>
+  <data name="SftpConnectionSubsystemUnavailable" xml:space="preserve">
+    <value>SSH 伺服器 {0} 未啟動 SFTP。請聯絡管理員為你的帳戶啟用 SFTP。</value>
+  </data>
 </root>

@@ -1034,4 +1034,31 @@
   <data name="SavedConnectionsCount" xml:space="preserve">
     <value>Сохранённые подключения: {0}</value>
   </data>
+  <data name="SftpConnectionHostnameOnly" xml:space="preserve">
+    <value>Заполните поле «Хост или IP» и укажите SSH-порт отдельно.</value>
+  </data>
+  <data name="SftpConnectionUnsupportedProtocol" xml:space="preserve">
+    <value>SFTP Explorer поддерживает SFTP через SSH. FTP, FTPS и SCP не поддерживаются. Используйте сервер с включённым SFTP.</value>
+  </data>
+  <data name="SftpConnectionAuthenticationFailed" xml:space="preserve">
+    <value>Сервер {0} отклонил аутентификацию. Проверьте имя пользователя и пароль или SSH-ключ.</value>
+  </data>
+  <data name="SftpConnectionTimedOut" xml:space="preserve">
+    <value>Истекло время ожидания SFTP-подключения к {0}. Проверьте сеть и убедитесь, что на указанном SSH-порту доступен SFTP.</value>
+  </data>
+  <data name="SftpConnectionHostNotFound" xml:space="preserve">
+    <value>Не удалось определить адрес сервера {0}. Проверьте имя хоста и при необходимости подключитесь к сети сервера или VPN.</value>
+  </data>
+  <data name="SftpConnectionClosed" xml:space="preserve">
+    <value>Соединение с {0} закрылось до запуска SFTP. Проверьте, что порт принимает SSH-подключения и на сервере включён SFTP.</value>
+  </data>
+  <data name="SftpConnectionUnreachable" xml:space="preserve">
+    <value>Не удалось связаться с сервером {0}. Проверьте адрес, SSH-порт и подключение к сети или VPN.</value>
+  </data>
+  <data name="SftpConnectionIncompatibleServer" xml:space="preserve">
+    <value>Не удалось согласовать протокол с сервером {0}. Проверьте, что порт принимает SSH-подключения и сервер поддерживает SFTP.</value>
+  </data>
+  <data name="SftpConnectionSubsystemUnavailable" xml:space="preserve">
+    <value>SSH-сервер {0} не запустил SFTP. Попросите администратора сервера включить SFTP для вашей учётной записи.</value>
+  </data>
 </root>
