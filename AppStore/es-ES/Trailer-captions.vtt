@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.500
+Explora los archivos del servidor, consulta sus detalles y cambia de sesión con las pestañas.
+
+00:00:04.500 --> 00:00:09.000
+Abre el terminal SSH integrado junto al gestor de archivos remotos.
+
+00:00:09.000 --> 00:00:13.500
+Encuentra las conexiones guardadas y organízalas en grupos.
+
+00:00:13.500 --> 00:00:18.000
+Configura una conexión SFTP con contraseña o con una clave privada SSH.
+
+00:00:18.000 --> 00:00:22.500
+Abre el menú de un archivo remoto para editarlo, descargarlo, cambiarle el nombre o copiar su ruta.
+

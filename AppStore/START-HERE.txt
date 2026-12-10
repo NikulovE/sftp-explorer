@@ -1,0 +1,69 @@
+SFTP Explorer в Microsoft Store
+
+В комплекте десять карточек со страницы Manage Store listing languages.
+Во всех карточках выберите зарезервированное название SFTP Explorer.
+
+en-US  English (United States)
+es-ES  Spanish (Spain)
+es-MX  Spanish (Mexico)
+id-ID  Indonesian (Indonesia)
+pt-BR  Portuguese (Brazil)
+pt-PT  Portuguese (Portugal)
+ru-RU  Russian (Russia)
+ru     Russian, дополнительная карточка из блока Additional Store listing languages
+zh-CN  Chinese (China)
+zh-TW  Chinese (Taiwan)
+
+Заполнение карточек
+
+1. Откройте Listing.txt в папке языка. Вставляйте текст после заголовка поля.
+   Каждая строка в Product features и Keywords вводится отдельным значением.
+2. Загрузите пять PNG из Screenshots в раздел Desktop. Порядок задаётся
+   номерами 01–05. Подписи из Screenshot captions идут в том же порядке.
+   Снимки сделаны в Windows 11 на демонстрационных данных. Для карточки ru
+   используются снимки интерфейса ru-RU.
+3. Из Artwork загрузите Poster в Poster art, Box в Box art, App-tile в
+   соответствующие поля Store display images и Super-hero в 16:9 Super hero art.
+   Эти файлы общие для всех языков. Для дополнительной карточки ru
+   Partner Center может использовать иконку из установленного пакета.
+4. В Trailers можно загрузить Trailer/SFTP-Explorer-Desktop.mp4 и
+   Trailer/Thumbnail-1920x1080.png. Видео демонстрирует английский интерфейс.
+   Для каждой карточки добавьте заголовок из Listing.txt и её
+   Trailer-captions.vtt. Видео можно переиспользовать через Choose from existing
+   trailers. В ролике нет дикторской дорожки.
+
+Что нового
+
+Основной блок What's new in this version рассчитан на переход с 2.0.72.0
+на 2.0.75.0. Успешная сборка GitHub Actions №39 выпустила Store-артефакты
+для x64 и Arm64. Перед загрузкой текста сравните версию в разделе Packages.
+Если там 2.0.73.0, используйте блок What's new for 2.0.73.0.
+https://github.com/NikulovE/sftp-explorer/actions/runs/47143828689
+
+Массовый импорт
+
+1. В Partner Center откройте нужную отправку и нажмите Export listings.
+   Сохраните исходный CSV вне папки AppStore\Import.
+2. В PowerShell из корня репозитория выполните
+
+   .\AppStore\New-PartnerCenterImport.ps1 -ExportCsv 'C:\Downloads\StoreListings.csv'
+
+   Для 2.0.73.0 добавьте -PackageVersion 2.0.73.0. Скрипт создаст
+   AppStore\Import со StoreListings.csv и PNG, на которые указывает CSV.
+3. В Partner Center выберите Import listings → Import folder и укажите папку
+   AppStore\Import. Проверьте результат импорта и предпросмотр карточек.
+   Поля, которых нет в экспорте, скрипт перечислит отдельно. Подписи к PNG,
+   обложки или видео можно добавить в интерфейсе, если эти поля отсутствуют
+   в CSV. Дополнительные старые изображения, включая шестой скриншот в
+   English (United States), можно удалить в Partner Center после проверки.
+
+Набор предназначен для Windows Desktop. Voice title и материалы для Xbox
+можно оставить пустыми. Additional license terms заполняется только при
+наличии дополнительных условий к лицензии Microsoft Store. Лицензия
+исходного кода SFTP Explorer указана в LICENSE репозитория (GPL-3.0).
+
+Требования Microsoft к карточкам, изображениям и импорту
+
+https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/add-and-edit-store-listing-info
+https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/screenshots-and-images
+https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/import-and-export-store-listings

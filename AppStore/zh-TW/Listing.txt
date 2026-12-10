@@ -1,0 +1,64 @@
+SFTP Explorer · Chinese (Taiwan) · zh-TW
+
+[Product name]
+SFTP Explorer
+
+[Description]
+SFTP Explorer 是適用於 Windows 11 的免費開放原始碼 SFTP 用戶端，內建 SSH 終端機。瀏覽 Linux 伺服器、VPS 和其他 SFTP 主機上的資料夾，並在 Windows 檔案總管與伺服器檔案清單之間拖放檔案或資料夾，完成上傳或下載。
+
+透過分頁同時開啟多個工作階段。搜尋及分類已儲存的連線，也可直接在內建終端機執行指令。使用慣用的編輯器開啟遠端檔案，儲存時，SFTP Explorer 會自動將變更上傳到伺服器。你也可以管理檔案權限及使用符號連結。
+
+支援使用密碼或 SSH 私密金鑰登入。已儲存的密碼及金鑰通關密語會保存在 Windows 認證管理員。確認 SSH 主機金鑰後，應用程式會記住該金鑰，如果金鑰意外變更就會阻擋連線。
+
+需要 Windows 11（x64 或 Arm64）以及已啟用 SFTP 的伺服器存取權限。
+
+系統需求：.NET Desktop Runtime（首次啟動時會自動安裝）。
+
+[What's new in this version]
+• 現在編輯已儲存的連線時，可以顯示已儲存的密碼，並查看 Windows 認證管理員中的對應項目名稱。
+• 改善 SSH 終端機在檔案清單旁開啟或最大化時的顯示。
+
+[What's new for 2.0.73.0]
+現在編輯已儲存的連線時，可以顯示已儲存的密碼，並查看 Windows 認證管理員中的對應項目名稱。
+
+[Product features]
+透過 SSH 使用 SFTP 上傳及下載檔案
+拖放傳輸檔案及資料夾
+支援分頁的遠端檔案管理員
+內建互動式 SSH 終端機
+編輯遠端檔案並在儲存時上傳變更
+搜尋已儲存的連線並分組
+使用密碼或 SSH 私密金鑰驗證身分
+Windows 認證管理員與 SSH 主機金鑰驗證
+支援檔案權限及符號連結
+
+[Screenshot captions]
+瀏覽伺服器檔案、查看詳細資料，並使用分頁切換工作階段。
+在遠端檔案管理員旁開啟內建 SSH 終端機。
+搜尋已儲存的連線並整理成群組。
+使用密碼或 SSH 私密金鑰設定新的 SFTP 連線。
+在遠端檔案上按一下滑鼠右鍵，即可編輯、下載、重新命名或複製檔案路徑。
+
+[Short title]
+SFTP Explorer
+
+[Short description]
+在同一個 Windows 11 視窗中管理伺服器檔案、執行 SSH 指令。拖放即可傳輸檔案，也能用慣用的編輯器開啟和儲存遠端檔案。
+
+[Keywords]
+SFTP 用戶端
+SSH 終端機
+檔案傳輸
+遠端檔案管理
+伺服器檔案
+Linux 伺服器
+VPS 檔案管理
+
+[Copyright and trademark info]
+© 2026 Evgeniy Nikulov.
+
+[Developed by]
+Evgeniy Nikulov
+
+[Trailer title]
+適用於 Windows 11 的 SFTP Explorer

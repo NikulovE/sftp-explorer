@@ -1,0 +1,64 @@
+SFTP Explorer · Chinese (China) · zh-CN
+
+[Product name]
+SFTP Explorer
+
+[Description]
+SFTP Explorer 是一款适用于 Windows 11 的免费开源 SFTP 客户端，内置 SSH 终端。您可以浏览 Linux 服务器、VPS 和其他 SFTP 主机上的目录，也可以在 Windows 文件资源管理器和服务器文件列表之间拖放文件或文件夹，完成上传和下载。
+
+在不同标签页中同时打开多个会话，对已保存的连接进行分组和搜索，并直接在内置终端中运行命令。使用常用编辑器打开远程文件，保存后应用会自动将更改上传到服务器。您还可以管理文件权限和使用符号链接。
+
+支持使用密码或 SSH 私钥登录。保存的密码和私钥口令存放在 Windows 凭据管理器中。您确认服务器的 SSH 主机密钥后，应用会记住该密钥。如果密钥意外变更，应用会阻止连接。
+
+需要 Windows 11（x64 或 Arm64）以及对已启用 SFTP 的服务器的访问权限。
+
+系统要求：.NET Desktop Runtime（首次启动时自动安装）。
+
+[What's new in this version]
+• 现在，编辑已保存的连接时，可以显示已保存的密码，并查看它在 Windows 凭据管理器中的对应条目名称。
+• 改进了 SSH 终端在文件列表旁打开或最大化时的显示。
+
+[What's new for 2.0.73.0]
+现在，编辑已保存的连接时，可以显示已保存的密码，并查看它在 Windows 凭据管理器中的对应条目名称。
+
+[Product features]
+通过 SSH 使用 SFTP 上传和下载文件
+拖放传输文件和文件夹
+支持多标签页的远程文件管理器
+内置交互式 SSH 终端
+编辑远程文件后自动上传更改
+搜索已保存的连接并进行分组
+支持密码和 SSH 私钥身份验证
+Windows 凭据管理器与 SSH 主机密钥验证
+支持文件权限和符号链接
+
+[Screenshot captions]
+浏览服务器文件、查看文件详情，并在标签页之间切换会话。
+在远程文件管理器旁打开内置 SSH 终端。
+查找已保存的连接并按组整理。
+使用密码或 SSH 私钥配置新的 SFTP 连接。
+打开远程文件的右键菜单，即可编辑、下载、重命名或复制文件路径。
+
+[Short title]
+SFTP Explorer
+
+[Short description]
+在 Windows 11 的同一窗口中管理服务器文件并运行 SSH 命令。拖放即可上传或下载，远程文件也能在常用编辑器中打开和保存。
+
+[Keywords]
+SFTP 客户端
+SSH 终端
+文件传输
+远程文件管理
+服务器文件
+Linux 服务器
+VPS 文件管理
+
+[Copyright and trademark info]
+© 2026 Evgeniy Nikulov.
+
+[Developed by]
+Evgeniy Nikulov
+
+[Trailer title]
+适用于 Windows 11 的 SFTP Explorer

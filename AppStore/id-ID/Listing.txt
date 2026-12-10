@@ -1,0 +1,64 @@
+SFTP Explorer · Indonesian (Indonesia) · id-ID
+
+[Product name]
+SFTP Explorer
+
+[Description]
+SFTP Explorer adalah klien SFTP gratis dan bersumber terbuka untuk Windows 11 dengan terminal SSH bawaan. Telusuri folder di server Linux, VPS, dan host lain yang mendukung SFTP. Unggah dan unduh file atau folder dengan menyeretnya antara File Explorer Windows dan daftar file di server.
+
+Buka beberapa sesi sekaligus dalam tab. Cari dan kelompokkan koneksi tersimpan, lalu jalankan perintah di terminal bawaan. Buka file di server dengan editor pilihan Anda. Saat Anda menyimpan file, SFTP Explorer akan mengunggah kembali perubahannya. Anda juga dapat mengelola izin file dan menggunakan tautan simbolis.
+
+Masuk dengan kata sandi atau kunci privat SSH. Kata sandi dan frasa sandi kunci yang disimpan dikelola oleh Manajer Kredensial Windows. Setelah Anda menyetujuinya, aplikasi mengingat kunci host SSH dan memblokir koneksi jika kunci tersebut berubah tanpa diduga.
+
+Memerlukan Windows 11 (x64 atau Arm64) dan akses ke server dengan SFTP yang aktif.
+
+Persyaratan: .NET Desktop Runtime (diinstal secara otomatis saat aplikasi pertama kali dijalankan).
+
+[What's new in this version]
+• Saat mengedit koneksi tersimpan, kini Anda dapat menampilkan kata sandi yang disimpan dan melihat nama entri terkait di Manajer Kredensial Windows.
+• Tampilan terminal SSH diperbaiki saat dibuka di samping daftar file atau dalam mode maksimal.
+
+[What's new for 2.0.73.0]
+Saat mengedit koneksi tersimpan, kini Anda dapat menampilkan kata sandi yang disimpan dan melihat nama entri terkait di Manajer Kredensial Windows.
+
+[Product features]
+Unggah dan unduh file lewat SFTP (SSH)
+Transfer file dan folder dengan seret dan lepas
+Pengelola file jarak jauh dengan tab
+Terminal SSH interaktif bawaan
+Edit file jarak jauh dan unggah perubahan saat disimpan
+Pencarian dan pengelompokan koneksi tersimpan
+Autentikasi dengan kata sandi atau kunci privat SSH
+Manajer Kredensial Windows dan verifikasi kunci host SSH
+Izin file dan tautan simbolis
+
+[Screenshot captions]
+Telusuri file di server, lihat detailnya, dan beralih antar sesi lewat tab.
+Buka terminal SSH bawaan di samping pengelola file jarak jauh.
+Temukan koneksi tersimpan dan atur dalam grup.
+Siapkan koneksi SFTP dengan kata sandi atau kunci privat SSH.
+Buka menu file jarak jauh untuk mengedit, mengunduh, mengganti nama, atau menyalin jalurnya.
+
+[Short title]
+SFTP Explorer
+
+[Short description]
+Kelola file di server dan jalankan perintah SSH dalam satu jendela Windows 11. Seret dan lepas file untuk mentransfernya, lalu buka file dari server di editor pilihan Anda.
+
+[Keywords]
+klien SFTP
+terminal SSH
+transfer file
+pengelola file server
+file jarak jauh
+server Linux
+koneksi VPS
+
+[Copyright and trademark info]
+© 2026 Evgeniy Nikulov.
+
+[Developed by]
+Evgeniy Nikulov
+
+[Trailer title]
+SFTP Explorer untuk Windows 11

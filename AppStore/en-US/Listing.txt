@@ -1,0 +1,64 @@
+SFTP Explorer · English (United States) · en-US
+
+[Product name]
+SFTP Explorer
+
+[Description]
+SFTP Explorer is a free, open-source SFTP client for Windows 11 with a built-in SSH terminal. Browse folders on Linux servers, VPS instances, and other SFTP hosts. Upload and download files or folders by dragging them between Windows File Explorer and the remote file list.
+
+Keep several server sessions open in tabs. Group and search saved connections, and open the SSH terminal in the same workspace to run commands. Open a remote file in your usual editor and SFTP Explorer uploads the changes when you save. You can also manage file permissions and work with symbolic links.
+
+Sign in with a password or an SSH private key. SFTP Explorer uses Windows Credential Manager for saved passwords and key passphrases. It remembers the server’s SSH host key after you approve it and blocks the connection if the key changes unexpectedly.
+
+Requires Windows 11 (x64 or Arm64) and access to a server with SFTP enabled.
+
+Requirements: .NET Desktop Runtime (automatically installed on first launch).
+
+[What's new in this version]
+• When editing a saved connection, you can now reveal its saved password and see the name of the corresponding entry in Windows Credential Manager.
+• Improved the layout when opening the SSH terminal in split view or maximized.
+
+[What's new for 2.0.73.0]
+When editing a saved connection, you can now reveal its saved password and see the name of the corresponding entry in Windows Credential Manager.
+
+[Product features]
+SFTP uploads and downloads over SSH
+Drag-and-drop transfers for files and folders
+Remote file manager with session tabs
+Built-in interactive SSH terminal
+Edit remote files and upload changes on save
+Search and group saved connections
+Password and SSH private key authentication
+Windows Credential Manager and SSH host-key verification
+File permissions and symbolic links
+
+[Screenshot captions]
+Browse remote server files, view details, and switch between sessions in tabs.
+Open the built-in SSH terminal alongside the remote file manager.
+Find saved connections and organize them into groups.
+Set up a new SFTP connection with a password or an SSH private key.
+Open the file menu to edit, download, rename, or copy the path of a remote file.
+
+[Short title]
+SFTP Explorer
+
+[Short description]
+Manage server files and run SSH commands in one tabbed workspace for Windows 11. Upload by drag and drop, then open a remote file in your editor and send changes back when you save.
+
+[Keywords]
+SFTP client
+SSH terminal
+secure file transfer
+remote file manager
+Linux server
+VPS file manager
+SFTP drag and drop
+
+[Copyright and trademark info]
+© 2026 Evgeniy Nikulov.
+
+[Developed by]
+Evgeniy Nikulov
+
+[Trailer title]
+SFTP Explorer for Windows 11

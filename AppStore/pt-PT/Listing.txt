@@ -1,0 +1,64 @@
+SFTP Explorer · Portuguese (Portugal) · pt-PT
+
+[Product name]
+SFTP Explorer
+
+[Description]
+O SFTP Explorer é um cliente SFTP gratuito e de código aberto para Windows 11 com um terminal SSH integrado. Explore pastas em servidores Linux, VPS e outros anfitriões com suporte para SFTP. Carregue e descarregue ficheiros ou pastas arrastando-os entre o Explorador de Ficheiros do Windows e a lista de ficheiros do servidor.
+
+Mantenha várias sessões abertas em separadores. Procure e agrupe as ligações guardadas e execute comandos no terminal integrado. Abra um ficheiro remoto no seu editor habitual e o SFTP Explorer enviará as alterações para o servidor ao guardar. Também pode gerir permissões de ficheiros e trabalhar com ligações simbólicas.
+
+Inicie sessão com uma palavra-passe ou uma chave privada SSH. As palavras-passe e as frases de acesso guardadas ficam no Gestor de Credenciais do Windows. A aplicação memoriza a chave do servidor SSH quando a aprova e bloqueia a ligação se a chave mudar inesperadamente.
+
+Requer Windows 11 (x64 ou Arm64) e acesso a um servidor com SFTP ativado.
+
+Requisitos: .NET Desktop Runtime (instalado automaticamente na primeira execução).
+
+[What's new in this version]
+• Ao editar uma ligação guardada, já pode mostrar a palavra-passe guardada e consultar o nome da entrada correspondente no Gestor de Credenciais do Windows.
+• A apresentação do terminal SSH foi melhorada ao abri-lo junto à lista de ficheiros ou no modo maximizado.
+
+[What's new for 2.0.73.0]
+Ao editar uma ligação guardada, já pode mostrar a palavra-passe guardada e consultar o nome da entrada correspondente no Gestor de Credenciais do Windows.
+
+[Product features]
+Carregamento e descarregamento de ficheiros por SFTP sobre SSH
+Transferência de ficheiros e pastas por arrastar e largar
+Gestor de ficheiros remotos com separadores
+Terminal SSH interativo integrado
+Edição remota com envio de alterações ao guardar
+Pesquisa e agrupamento de ligações guardadas
+Autenticação por palavra-passe ou chave privada SSH
+Gestor de Credenciais do Windows e verificação da chave do servidor SSH
+Permissões de ficheiros e ligações simbólicas
+
+[Screenshot captions]
+Explore os ficheiros do servidor, consulte os detalhes e alterne entre sessões nos separadores.
+Abra o terminal SSH integrado junto ao gestor de ficheiros remotos.
+Encontre as ligações guardadas e organize-as em grupos.
+Configure uma ligação SFTP com palavra-passe ou chave privada SSH.
+Abra o menu de um ficheiro remoto para o editar, descarregar, mudar de nome ou copiar o caminho.
+
+[Short title]
+SFTP Explorer
+
+[Short description]
+Faça a gestão de ficheiros em servidores e execute comandos SSH na mesma janela do Windows 11. Arraste ficheiros para os transferir e edite ficheiros remotos no seu editor habitual.
+
+[Keywords]
+cliente SFTP
+terminal SSH
+transferência de ficheiros
+gestor de ficheiros
+ficheiros remotos
+servidor Linux
+ligação VPS
+
+[Copyright and trademark info]
+© 2026 Evgeniy Nikulov.
+
+[Developed by]
+Evgeniy Nikulov
+
+[Trailer title]
+SFTP Explorer para Windows 11

@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.500
+Telusuri file di server, lihat detailnya, dan beralih antar sesi lewat tab.
+
+00:00:04.500 --> 00:00:09.000
+Buka terminal SSH bawaan di samping pengelola file jarak jauh.
+
+00:00:09.000 --> 00:00:13.500
+Temukan koneksi tersimpan dan atur dalam grup.
+
+00:00:13.500 --> 00:00:18.000
+Siapkan koneksi SFTP dengan kata sandi atau kunci privat SSH.
+
+00:00:18.000 --> 00:00:22.500
+Buka menu file jarak jauh untuk mengedit, mengunduh, mengganti nama, atau menyalin jalurnya.
+
